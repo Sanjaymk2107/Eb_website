@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect, useCallback } from 'react';
 import { motion, useInView } from 'motion/react';
 import { NavLink } from 'react-router-dom';
 import { stats, programs, testimonials, partners, why_choose_us, placedStudentsUrl } from '@/lib/data';
@@ -29,11 +29,40 @@ const cardGradients = [
 ];
 
 const courses = [
-    { label: 'Data Science & Gen AI', emoji: '🤖', color: 'from-orange-500/20 to-orange-500/5 border-orange-500/40', tag: 'Most Popular' },
-    { label: 'Full Stack Java',        emoji: '☕', color: 'from-blue-500/20 to-blue-500/5 border-blue-500/40',   tag: 'High Demand'  },
-    { label: 'Full Stack Python',      emoji: '🐍', color: 'from-emerald-500/20 to-emerald-500/5 border-emerald-500/40', tag: 'Trending'   },
-    { label: 'Embedded Systems & IoT', emoji: '🔌', color: 'from-purple-500/20 to-purple-500/5 border-purple-500/40', tag: 'Industry Pick'},
+    { label: 'Data Science, Generative AI & Machine Learning', emoji: '🤖', color: 'from-orange-500/20 to-orange-500/5 border-orange-500/40',   tag: 'Most Popular'  },
+    { label: 'Full Stack Python Development with AI',          emoji: '🐍', color: 'from-emerald-500/20 to-emerald-500/5 border-emerald-500/40', tag: 'Trending'      },
+    { label: 'Java Full Stack & Cloud Development',            emoji: '☕', color: 'from-blue-500/20 to-blue-500/5 border-blue-500/40',           tag: 'High Demand'   },
+    { label: 'Embedded Systems, IoT & Edge AI',                emoji: '🔌', color: 'from-purple-500/20 to-purple-500/5 border-purple-500/40',     tag: 'Industry Pick' },
+    { label: 'Data Analytics',                                 emoji: '📊', color: 'from-cyan-500/20 to-cyan-500/5 border-cyan-500/40',           tag: 'Fast Track'    },
+    { label: 'Power BI',                                       emoji: '📈', color: 'from-yellow-500/20 to-yellow-500/5 border-yellow-500/40',     tag: 'Job-Ready'     },
+    { label: 'Data Science',                                   emoji: '🔬', color: 'from-pink-500/20 to-pink-500/5 border-pink-500/40',           tag: 'In Demand'     },
+    { label: 'AI & Machine Learning',                          emoji: '🧠', color: 'from-indigo-500/20 to-indigo-500/5 border-indigo-500/40',     tag: 'Future-Ready'  },
 ];
+
+// ── Spotlight carousel state hook ────────────────────────────────────────────
+// Returns [activeIndex, goTo, prev, next].
+// Auto-advances every `interval` ms. Accepts total item count.
+function useSpotlightCarousel(count: number, interval = 2500) {
+    const [active, setActive] = useState(0);
+    const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+
+    const go = useCallback((idx: number) => {
+        setActive(((idx % count) + count) % count);
+    }, [count]);
+
+    const prev = useCallback(() => go(active - 1), [active, go]);
+    const next = useCallback(() => go(active + 1), [active, go]);
+
+    // restart timer whenever active changes
+    useEffect(() => {
+        if (timer.current) clearInterval(timer.current);
+        timer.current = setInterval(() => setActive(a => (a + 1) % count), interval);
+        return () => { if (timer.current) clearInterval(timer.current); };
+    }, [active, count, interval]);
+
+    return { active, go, prev, next };
+}
+
 
 const steps = [
     { n: '01', icon: '📋', label: 'Enroll',      desc: 'Pick your program' },
@@ -61,9 +90,12 @@ export default function Home() {
     const testimonialsInView = useInView(testimonialsRef, { once: true });
     const ctaInView          = useInView(ctaRef,          { once: true });
 
-    const [activeTab, setActiveTab] = useState(0);
     const [lightbox, setLightbox]   = useState<string | null>(null);
-    const featured = testimonials.slice(0, 6);
+
+    // ── Spotlight carousels ───────────────────────────────────────────────────
+    const courseSC    = useSpotlightCarousel(courses.length, 2500);
+    const placementSC = useSpotlightCarousel(placedStudentsUrl.length, 2800);
+    const reviewSC    = useSpotlightCarousel(testimonials.length, 3000);
 
     return (
         <div className="flex flex-col bg-background w-full overflow-x-hidden">
@@ -134,25 +166,81 @@ export default function Home() {
                     </NavLink>
                 </motion.div>
 
-                {/* Course cards strip */}
+                {/* ── Course spotlight carousel ─────────────────────────────── */}
                 <motion.div
-                    initial={{ opacity: 0, y: 40 }} animate={heroInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.8, delay: 0.45 }}
-                    className="w-full max-w-5xl grid grid-cols-2 md:grid-cols-4 gap-4"
+                    initial={{ opacity: 0, y: 40 }} animate={heroInView ? { opacity: 1, y: 0 } : {}}
+                    transition={{ duration: 0.8, delay: 0.45 }}
+                    className="relative w-full"
                 >
-                    {courses.map((c, i) => (
-                        <NavLink key={i} to="/contact">
-                            <motion.div whileHover={{ y: -4, scale: 1.02 }} transition={{ type: 'spring', stiffness: 300 }}
-                                className={`relative bg-gradient-to-br ${c.color} border rounded-2xl p-5 text-left cursor-pointer overflow-hidden group`}
-                            >
-                                <span className="absolute top-3 right-3 text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-white/70">{c.tag}</span>
-                                <div className="text-3xl mb-3">{c.emoji}</div>
-                                <p className="text-foreground font-bold text-sm leading-snug">{c.label}</p>
-                                <p className="text-muted-foreground text-xs mt-1 flex items-center gap-1">
-                                    <IoCheckmarkCircle className="text-emerald-400" size={12} /> Placement-Ready
-                                </p>
-                            </motion.div>
-                        </NavLink>
-                    ))}
+                    {/* Left arrow */}
+                    <button onClick={courseSC.prev}
+                        className="absolute left-2 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-card/80 border border-border text-foreground hover:bg-primary-foreground hover:text-black transition-all backdrop-blur"
+                        aria-label="Previous course"
+                    >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-4 h-4"><path d="M15 18l-6-6 6-6"/></svg>
+                    </button>
+
+                    {/* Viewport */}
+                    <div className="relative overflow-hidden w-full h-52"
+                        style={{ maskImage: 'linear-gradient(to right, transparent 0%, black 18%, black 82%, transparent 100%)' }}
+                    >
+                        {/* Virtual window of 7 items — circular, active always at slot 3 */}
+                        <div
+                            className="absolute top-0 flex items-center gap-6 py-10"
+                            style={{
+                                left: '50%',
+                                transform: `translateX(calc(-${3 * (200 + 24)}px - 100px))`,
+                                transition: 'transform 0.55s cubic-bezier(0.4,0,0.2,1)',
+                            }}
+                        >
+                            {[-3,-2,-1,0,1,2,3].map((rel) => {
+                                const idx = ((courseSC.active + rel) % courses.length + courses.length) % courses.length;
+                                const c   = courses[idx];
+                                const isCenter = rel === 0;
+                                return (
+                                    <NavLink key={rel} to="/contact"
+                                        onClick={() => courseSC.go(idx)}
+                                        className={`flex-shrink-0 relative bg-gradient-to-br ${c.color} border rounded-2xl p-5 text-left cursor-pointer overflow-hidden`}
+                                        style={{
+                                            width: '200px',
+                                            transform: isCenter
+                                                ? 'scale(1.22)'
+                                                : `scale(${Math.max(0.75, 0.86 - (Math.abs(rel) - 1) * 0.04)})`,
+                                            opacity: isCenter ? 1 : Math.max(0.35, 0.72 - Math.abs(rel) * 0.12),
+                                            zIndex: isCenter ? 10 : 6 - Math.abs(rel),
+                                            transition: 'transform 0.55s cubic-bezier(0.4,0,0.2,1), opacity 0.55s ease',
+                                            boxShadow: isCenter ? '0 0 40px rgba(252,128,38,0.25), 0 8px 32px rgba(0,0,0,0.5)' : 'none',
+                                        }}
+                                    >
+                                        <span className="absolute top-3 right-3 text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-white/70 whitespace-nowrap">{c.tag}</span>
+                                        <div className="text-3xl mb-3">{c.emoji}</div>
+                                        <p className="text-foreground font-bold text-sm leading-snug">{c.label}</p>
+                                        <p className="text-muted-foreground text-xs mt-2 flex items-center gap-1">
+                                            <IoCheckmarkCircle className="text-emerald-400 flex-shrink-0" size={12} /> Placement-Ready
+                                        </p>
+                                    </NavLink>
+                                );
+                            })}
+                        </div>
+                    </div>
+
+                    {/* Dot indicators */}
+                    <div className="flex justify-center gap-1.5 mt-2">
+                        {courses.map((_, i) => (
+                            <button key={i} onClick={() => courseSC.go(i)}
+                                className={`rounded-full transition-all duration-300 ${i === courseSC.active ? 'w-5 h-1.5 bg-primary-foreground' : 'w-1.5 h-1.5 bg-white/25 hover:bg-white/50'}`}
+                                aria-label={`Go to course ${i + 1}`}
+                            />
+                        ))}
+                    </div>
+
+                    {/* Right arrow */}
+                    <button onClick={courseSC.next}
+                        className="absolute right-2 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-card/80 border border-border text-foreground hover:bg-primary-foreground hover:text-black transition-all backdrop-blur"
+                        aria-label="Next course"
+                    >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-4 h-4"><path d="M9 18l6-6-6-6"/></svg>
+                    </button>
                 </motion.div>
 
                 {/* Floating trust pill */}
@@ -392,28 +480,74 @@ export default function Home() {
                         ))}
                     </motion.div>
 
-                    {/* Masonry placement image grid — first 8 images */}
-                    <div className="columns-2 sm:columns-3 lg:columns-4 gap-4 mb-10">
-                        {placedStudentsUrl.slice(0, 8).map((url, i) => (
-                            <motion.div key={i}
-                                initial={{ opacity: 0, y: 20 }} animate={placementInView ? { opacity: 1, y: 0 } : {}}
-                                transition={{ duration: 0.4, delay: 0.2 + i * 0.05 }}
-                                onClick={() => setLightbox(url)}
-                                className="group mb-4 break-inside-avoid cursor-pointer overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.02] transition-all duration-300 hover:border-amber-500/40 hover:shadow-lg hover:shadow-amber-500/[0.08] hover:-translate-y-1"
+                    {/* ── Placement image spotlight carousel ────────────────── */}
+                    <div className="relative w-full mb-10">
+                        {/* Left arrow */}
+                        <button onClick={placementSC.prev}
+                            className="absolute left-2 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-card/80 border border-amber-500/30 text-amber-400 hover:bg-amber-500 hover:text-black transition-all backdrop-blur"
+                            aria-label="Previous placement"
+                        >
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-4 h-4"><path d="M15 18l-6-6 6-6"/></svg>
+                        </button>
+
+                        <div className="relative overflow-hidden w-full h-64"
+                            style={{ maskImage: 'linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%)' }}
+                        >
+                            {/* Virtual window of 7 items around active — ensures circular loop */}
+                            <div
+                                className="absolute top-0 flex items-center gap-6 py-8"
+                                style={{
+                                    left: '50%',
+                                    /* active slot is always at position 3 (0-indexed),
+                                       so we shift left by 3 strides + half card width */
+                                    transform: `translateX(calc(-${3 * (220 + 24)}px - 110px))`,
+                                    transition: 'transform 0.55s cubic-bezier(0.4,0,0.2,1)',
+                                }}
                             >
-                                <div className="relative overflow-hidden">
-                                    <img src={url} alt={`Placed student ${i + 1}`}
-                                        className="w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                                    />
-                                    {/* Hover overlay */}
-                                    <div className="absolute inset-0 bg-amber-500/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                        <div className="w-10 h-10 rounded-full bg-black/60 backdrop-blur flex items-center justify-center">
-                                            <FaUserGraduate className="text-amber-400" size={16} />
+                                {[-3,-2,-1,0,1,2,3].map((rel) => {
+                                    const idx = ((placementSC.active + rel) % placedStudentsUrl.length + placedStudentsUrl.length) % placedStudentsUrl.length;
+                                    const url = placedStudentsUrl[idx];
+                                    const isCenter = rel === 0;
+                                    return (
+                                        <div key={rel}
+                                            onClick={() => { if (isCenter) setLightbox(url); else placementSC.go(idx); }}
+                                            className="flex-shrink-0 cursor-pointer overflow-hidden rounded-2xl border transition-[border-color]"
+                                            style={{
+                                                width: '220px',
+                                                borderColor: isCenter ? 'rgba(245,158,11,0.6)' : 'rgba(255,255,255,0.07)',
+                                                transform: isCenter
+                                                    ? 'scale(1.18)'
+                                                    : `scale(${Math.max(0.75, 0.86 - (Math.abs(rel) - 1) * 0.04)})`,
+                                                opacity: isCenter ? 1 : Math.max(0.3, 0.72 - Math.abs(rel) * 0.12),
+                                                zIndex: isCenter ? 10 : 6 - Math.abs(rel),
+                                                transition: 'transform 0.55s cubic-bezier(0.4,0,0.2,1), opacity 0.55s ease, border-color 0.4s ease',
+                                                boxShadow: isCenter ? '0 0 40px rgba(245,158,11,0.20), 0 8px 32px rgba(0,0,0,0.5)' : 'none',
+                                            }}
+                                        >
+                                            <img src={url} alt={`Placed student ${idx + 1}`} className="w-full h-44 object-cover block" />
                                         </div>
-                                    </div>
-                                </div>
-                            </motion.div>
-                        ))}
+                                    );
+                                })}
+                            </div>
+                        </div>
+
+                        {/* Dot indicators */}
+                        <div className="flex justify-center gap-1 mt-1 flex-wrap max-w-xs mx-auto">
+                            {placedStudentsUrl.map((_, i) => (
+                                <button key={i} onClick={() => placementSC.go(i)}
+                                    className={`rounded-full transition-all duration-300 ${i === placementSC.active ? 'w-4 h-1.5 bg-amber-400' : 'w-1.5 h-1.5 bg-white/20 hover:bg-white/40'}`}
+                                    aria-label={`Go to placement ${i + 1}`}
+                                />
+                            ))}
+                        </div>
+
+                        {/* Right arrow */}
+                        <button onClick={placementSC.next}
+                            className="absolute right-2 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-card/80 border border-amber-500/30 text-amber-400 hover:bg-amber-500 hover:text-black transition-all backdrop-blur"
+                            aria-label="Next placement"
+                        >
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-4 h-4"><path d="M9 18l6-6-6-6"/></svg>
+                        </button>
                     </div>
 
                     {/* View all button */}
@@ -466,55 +600,91 @@ export default function Home() {
                         </p>
                     </motion.div>
 
-                    {/* Tab selector */}
-                    <div className="flex justify-center mb-10">
-                        <div className="inline-flex bg-card border border-border rounded-xl p-1 gap-1">
-                            {featured.map((_, i) => (
-                                <button key={i} onClick={() => setActiveTab(i)}
-                                    className={`w-8 h-8 rounded-lg text-sm font-bold transition-all ${
-                                        activeTab === i
-                                            ? 'bg-primary-foreground text-black'
-                                            : 'text-muted-foreground hover:text-foreground hover:bg-card'
-                                    }`}
-                                >
-                                    {i + 1}
-                                </button>
+                    {/* ── Reviews spotlight carousel ────────────────────────── */}
+                    <div className="relative w-full mb-10">
+                        {/* Left arrow */}
+                        <button onClick={reviewSC.prev}
+                            className="absolute left-2 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-card/80 border border-border text-foreground hover:bg-primary-foreground hover:text-black transition-all backdrop-blur"
+                            aria-label="Previous review"
+                        >
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-4 h-4"><path d="M15 18l-6-6 6-6"/></svg>
+                        </button>
+
+                        <div className="relative overflow-hidden w-full h-80"
+                            style={{ maskImage: 'linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%)' }}
+                        >
+                            {/* Virtual window of 7 items — circular, active slot always at position 3 */}
+                            <div
+                                className="absolute top-0 flex items-stretch gap-6 py-8"
+                                style={{
+                                    left: '50%',
+                                    transform: `translateX(calc(-${3 * (300 + 24)}px - 150px))`,
+                                    transition: 'transform 0.55s cubic-bezier(0.4,0,0.2,1)',
+                                }}
+                            >
+                                {[-3,-2,-1,0,1,2,3].map((rel) => {
+                                    const idx = ((reviewSC.active + rel) % testimonials.length + testimonials.length) % testimonials.length;
+                                    const t   = testimonials[idx];
+                                    const isCenter = rel === 0;
+                                    return (
+                                        <div key={rel}
+                                            onClick={() => reviewSC.go(idx)}
+                                            className="flex-shrink-0 bg-card border rounded-2xl p-5 flex flex-col gap-3 cursor-pointer"
+                                            style={{
+                                                width: '300px',
+                                                minHeight: '220px',
+                                                borderColor: isCenter ? 'rgba(252,128,38,0.5)' : 'rgba(255,255,255,0.08)',
+                                                transform: isCenter
+                                                    ? 'scale(1.15)'
+                                                    : `scale(${Math.max(0.75, 0.86 - (Math.abs(rel) - 1) * 0.04)})`,
+                                                opacity: isCenter ? 1 : Math.max(0.3, 0.72 - Math.abs(rel) * 0.12),
+                                                zIndex: isCenter ? 10 : 6 - Math.abs(rel),
+                                                transition: 'transform 0.55s cubic-bezier(0.4,0,0.2,1), opacity 0.55s ease, border-color 0.4s ease',
+                                                boxShadow: isCenter ? '0 0 40px rgba(252,128,38,0.15), 0 8px 32px rgba(0,0,0,0.5)' : 'none',
+                                                transformOrigin: 'center top',
+                                            }}
+                                        >
+                                            <FaQuoteLeft className="text-primary-foreground/30 flex-shrink-0" size={18} />
+                                            <p className="text-muted-foreground text-sm leading-relaxed flex-1">
+                                                {t.review.length > 160 ? t.review.slice(0, 160) + '…' : t.review}
+                                            </p>
+                                            <div className="flex gap-0.5 flex-shrink-0">
+                                                {Array.from({ length: 5 }).map((_, s) => (
+                                                    <svg key={s} className="w-3 h-3 fill-yellow-400" viewBox="0 0 20 20">
+                                                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                                    </svg>
+                                                ))}
+                                            </div>
+                                            <div className="flex items-center gap-3 pt-2 border-t border-border flex-shrink-0">
+                                                <img src={t.image} alt={t.name} className="w-8 h-8 rounded-full object-cover border border-border flex-shrink-0" />
+                                                <div className="min-w-0">
+                                                    <p className="text-foreground font-bold text-sm leading-tight truncate">{t.name}</p>
+                                                    <p className="text-primary-foreground text-xs truncate">{t.role}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </div>
+
+                        {/* Dot indicators */}
+                        <div className="flex justify-center gap-1 mt-1 flex-wrap max-w-sm mx-auto">
+                            {testimonials.map((_, i) => (
+                                <button key={i} onClick={() => reviewSC.go(i)}
+                                    className={`rounded-full transition-all duration-300 ${i === reviewSC.active ? 'w-4 h-1.5 bg-primary-foreground' : 'w-1.5 h-1.5 bg-white/20 hover:bg-white/40'}`}
+                                    aria-label={`Go to review ${i + 1}`}
+                                />
                             ))}
                         </div>
-                    </div>
 
-                    {/* Cards grid */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
-                        {featured.map((t, i) => (
-                            <motion.div key={t.id}
-                                initial={{ opacity: 0, y: 20 }} animate={testimonialsInView ? { opacity: 1, y: 0 } : {}}
-                                transition={{ duration: 0.4, delay: i * 0.07 }}
-                                className={`bg-card border rounded-2xl p-6 flex flex-col gap-4 transition-all duration-300 ${
-                                    activeTab === i
-                                        ? 'border-primary-foreground/60 shadow-lg shadow-primary-foreground/10 scale-[1.02]'
-                                        : 'border-border hover:border-primary-foreground/30'
-                                }`}
-                            >
-                                <FaQuoteLeft className="text-primary-foreground/30" size={24} />
-                                <p className="text-muted-foreground text-sm leading-relaxed flex-1">
-                                    {t.review.length > 160 ? t.review.slice(0, 160) + '…' : t.review}
-                                </p>
-                                <div className="flex gap-0.5 mb-1">
-                                    {Array.from({ length: 5 }).map((_, s) => (
-                                        <svg key={s} className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" viewBox="0 0 20 20">
-                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                                        </svg>
-                                    ))}
-                                </div>
-                                <div className="flex items-center gap-3 pt-3 border-t border-border">
-                                    <img src={t.image} alt={t.name} className="w-9 h-9 rounded-full object-cover border border-border" />
-                                    <div>
-                                        <p className="text-foreground font-bold text-sm">{t.name}</p>
-                                        <p className="text-primary-foreground text-xs">{t.role}</p>
-                                    </div>
-                                </div>
-                            </motion.div>
-                        ))}
+                        {/* Right arrow */}
+                        <button onClick={reviewSC.next}
+                            className="absolute right-2 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-card/80 border border-border text-foreground hover:bg-primary-foreground hover:text-black transition-all backdrop-blur"
+                            aria-label="Next review"
+                        >
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-4 h-4"><path d="M9 18l6-6-6-6"/></svg>
+                        </button>
                     </div>
 
                     <div className="text-center">
@@ -522,7 +692,7 @@ export default function Home() {
                             <motion.button whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}
                                 className="inline-flex items-center gap-2 px-8 py-3 bg-card border border-border text-foreground font-semibold rounded-xl hover:border-primary-foreground/40 transition-all"
                             >
-                                Read All 34 Reviews <FaArrowRight size={12} />
+                                Read All {testimonials.length} Reviews <FaArrowRight size={12} />
                             </motion.button>
                         </NavLink>
                     </div>
