@@ -29,14 +29,14 @@ const cardGradients = [
 ];
 
 const courses = [
-    { label: 'Data Science, Generative AI & Machine Learning', emoji: '🤖', color: 'from-orange-500/20 to-orange-500/5 border-orange-500/40',   tag: 'Most Popular'  },
-    { label: 'Full Stack Python Development with AI',          emoji: '🐍', color: 'from-emerald-500/20 to-emerald-500/5 border-emerald-500/40', tag: 'Trending'      },
-    { label: 'Java Full Stack & Cloud Development',            emoji: '☕', color: 'from-blue-500/20 to-blue-500/5 border-blue-500/40',           tag: 'High Demand'   },
-    { label: 'Embedded Systems, IoT & Edge AI',                emoji: '🔌', color: 'from-purple-500/20 to-purple-500/5 border-purple-500/40',     tag: 'Industry Pick' },
-    { label: 'Data Analytics',                                 emoji: '📊', color: 'from-cyan-500/20 to-cyan-500/5 border-cyan-500/40',           tag: 'Fast Track'    },
-    { label: 'Power BI',                                       emoji: '📈', color: 'from-yellow-500/20 to-yellow-500/5 border-yellow-500/40',     tag: 'Job-Ready'     },
-    { label: 'Data Science',                                   emoji: '🔬', color: 'from-pink-500/20 to-pink-500/5 border-pink-500/40',           tag: 'In Demand'     },
-    { label: 'AI & Machine Learning',                          emoji: '🧠', color: 'from-indigo-500/20 to-indigo-500/5 border-indigo-500/40',     tag: 'Future-Ready'  },
+    { label: 'Data Science, Generative AI & Machine Learning', emoji: '🤖', color: 'from-orange-500/20 to-orange-500/5 border-orange-500/40',   tag: 'Most Popular',  slug: '/programs/data_science_gen_ai_and_ml'           },
+    { label: 'Full Stack Python Development with AI',          emoji: '🐍', color: 'from-emerald-500/20 to-emerald-500/5 border-emerald-500/40', tag: 'Trending',       slug: '/programs/full_stack_python_development_with_ai' },
+    { label: 'Java Full Stack & Cloud Development',            emoji: '☕', color: 'from-blue-500/20 to-blue-500/5 border-blue-500/40',           tag: 'High Demand',    slug: '/programs/java_full_stack_cloud_development'    },
+    { label: 'Embedded Systems, IoT & Edge AI',                emoji: '🔌', color: 'from-purple-500/20 to-purple-500/5 border-purple-500/40',     tag: 'Industry Pick',  slug: '/programs/embedded_systems_iot_edge_ai'         },
+    { label: 'Data Analytics',                                 emoji: '📊', color: 'from-cyan-500/20 to-cyan-500/5 border-cyan-500/40',           tag: 'Fast Track',     slug: '/programs/data-analytics'                       },
+    { label: 'Power BI',                                       emoji: '📈', color: 'from-yellow-500/20 to-yellow-500/5 border-yellow-500/40',     tag: 'Job-Ready',      slug: '/programs/power-bi'                             },
+    { label: 'Data Science',                                   emoji: '🔬', color: 'from-pink-500/20 to-pink-500/5 border-pink-500/40',           tag: 'In Demand',      slug: '/programs/data-science'                         },
+    { label: 'AI & Machine Learning',                          emoji: '🧠', color: 'from-indigo-500/20 to-indigo-500/5 border-indigo-500/40',     tag: 'Future-Ready',   slug: '/programs/ai_machine_learning'                  },
 ];
 
 // ── Spotlight carousel state hook ────────────────────────────────────────────
@@ -198,8 +198,8 @@ export default function Home() {
                                 const c   = courses[idx];
                                 const isCenter = rel === 0;
                                 return (
-                                    <NavLink key={rel} to="/contact"
-                                        onClick={() => courseSC.go(idx)}
+                                    <NavLink key={rel} to={c.slug}
+                                        onClick={(e) => { if (!isCenter) { e.preventDefault(); courseSC.go(idx); } }}
                                         className={`flex-shrink-0 relative bg-gradient-to-br ${c.color} border rounded-2xl p-5 text-left cursor-pointer overflow-hidden`}
                                         style={{
                                             width: '200px',
@@ -490,7 +490,7 @@ export default function Home() {
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-4 h-4"><path d="M15 18l-6-6 6-6"/></svg>
                         </button>
 
-                        <div className="relative overflow-hidden w-full h-64"
+                        <div className="relative overflow-hidden w-full h-72"
                             style={{ maskImage: 'linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%)' }}
                         >
                             {/* Virtual window of 7 items around active — ensures circular loop */}
@@ -610,12 +610,12 @@ export default function Home() {
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-4 h-4"><path d="M15 18l-6-6 6-6"/></svg>
                         </button>
 
-                        <div className="relative overflow-hidden w-full h-80"
+                        <div className="relative overflow-hidden w-full h-96"
                             style={{ maskImage: 'linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%)' }}
                         >
                             {/* Virtual window of 7 items — circular, active slot always at position 3 */}
                             <div
-                                className="absolute top-0 flex items-stretch gap-6 py-8"
+                                className="absolute top-0 flex items-stretch gap-6 py-10"
                                 style={{
                                     left: '50%',
                                     transform: `translateX(calc(-${3 * (300 + 24)}px - 150px))`,
@@ -641,7 +641,7 @@ export default function Home() {
                                                 zIndex: isCenter ? 10 : 6 - Math.abs(rel),
                                                 transition: 'transform 0.55s cubic-bezier(0.4,0,0.2,1), opacity 0.55s ease, border-color 0.4s ease',
                                                 boxShadow: isCenter ? '0 0 40px rgba(252,128,38,0.15), 0 8px 32px rgba(0,0,0,0.5)' : 'none',
-                                                transformOrigin: 'center top',
+                                                transformOrigin: 'center center',
                                             }}
                                         >
                                             <FaQuoteLeft className="text-primary-foreground/30 flex-shrink-0" size={18} />
