@@ -30,12 +30,11 @@ const cardGradients = [
 
 const courses = [
     { label: 'Data Science, Generative AI & Machine Learning', emoji: '🤖', color: 'from-orange-500/20 to-orange-500/5 border-orange-500/40',   tag: 'Most Popular',  slug: '/programs/data_science_gen_ai_and_ml'           },
-    { label: 'Full Stack Python Development with AI',          emoji: '🐍', color: 'from-emerald-500/20 to-emerald-500/5 border-emerald-500/40', tag: 'Trending',       slug: '/programs/full_stack_python_development_with_ai' },
+    { label: 'Full Stack Python Development with AI',          image: 'python.jpeg', color: 'from-emerald-500/20 to-emerald-500/5 border-emerald-500/40', tag: 'Trending',       slug: '/programs/full_stack_python_development_with_ai' },
     { label: 'Java Full Stack & Cloud Development',            emoji: '☕', color: 'from-blue-500/20 to-blue-500/5 border-blue-500/40',           tag: 'High Demand',    slug: '/programs/java_full_stack_cloud_development'    },
     { label: 'Embedded Systems, IoT & Edge AI',                emoji: '🔌', color: 'from-purple-500/20 to-purple-500/5 border-purple-500/40',     tag: 'Industry Pick',  slug: '/programs/embedded_systems_iot_edge_ai'         },
     { label: 'Data Analytics',                                 emoji: '📊', color: 'from-cyan-500/20 to-cyan-500/5 border-cyan-500/40',           tag: 'Fast Track',     slug: '/programs/data-analytics'                       },
-    { label: 'Power BI',                                       emoji: '📈', color: 'from-yellow-500/20 to-yellow-500/5 border-yellow-500/40',     tag: 'Job-Ready',      slug: '/programs/power-bi'                             },
-    { label: 'Data Science',                                   emoji: '🔬', color: 'from-pink-500/20 to-pink-500/5 border-pink-500/40',           tag: 'In Demand',      slug: '/programs/data-science'                         },
+    { label: 'Power BI',                                       emoji: '📈', color: 'from-yellow-500/20 to-yellow-500/5 border-yellow-500/40',     tag: 'Job-Ready',      slug: '/programs/power-bi'                             },    
     { label: 'AI & Machine Learning',                          emoji: '🧠', color: 'from-indigo-500/20 to-indigo-500/5 border-indigo-500/40',     tag: 'Future-Ready',   slug: '/programs/ai_machine_learning'                  },
 ];
 
@@ -125,17 +124,26 @@ export default function Home() {
                     <span className="text-primary-foreground text-xs font-bold tracking-widest uppercase">India's #1 Tech Career Training Institute</span>
                 </motion.div>
 
-                {/* Headline */}
-                <motion.h1
-                    initial={{ opacity: 0, y: 40 }} animate={heroInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.7, delay: 0.15 }}
-                    className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-foreground leading-[1.05] mb-6 max-w-5xl"
-                >
-                    Launch Your<br />
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-foreground via-orange-300 to-primary-foreground">
-                        Dream Tech
-                    </span>{' '}
-                    Career
-                </motion.h1>
+               <div
+    className="relative inline-block bg-cover bg-center bg-no-repeat px-10 py-8 rounded-2xl"
+    style={{
+        backgroundImage: "url('/hero-title-image.jpeg')",
+        backgroundSize: "100% 100%",
+    }}
+>
+    <motion.h1
+        initial={{ opacity: 0, y: 40 }}
+        animate={heroInView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.7, delay: 0.15 }}
+        className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white leading-[1.05] max-w-5xl"
+    >
+        Launch Your <br />
+        <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-orange-300 to-white">
+            Dream Tech
+        </span>{" "}
+        Career
+    </motion.h1>
+</div>
 
                 <motion.p
                     initial={{ opacity: 0, y: 30 }} animate={heroInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.7, delay: 0.25 }}
@@ -213,7 +221,7 @@ export default function Home() {
                                         }}
                                     >
                                         <span className="absolute top-3 right-3 text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-white/70 whitespace-nowrap">{c.tag}</span>
-                                        <div className="text-3xl mb-3">{c.emoji}</div>
+                                        <img src="/public/Python.jpeg"    alt="Python Full Stack"    className="w-full h-24 object-cover rounded-lg mb-3" />
                                         <p className="text-foreground font-bold text-sm leading-snug">{c.label}</p>
                                         <p className="text-muted-foreground text-xs mt-2 flex items-center gap-1">
                                             <IoCheckmarkCircle className="text-emerald-400 flex-shrink-0" size={12} /> Placement-Ready
