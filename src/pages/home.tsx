@@ -28,14 +28,72 @@ const cardGradients = [
     { border: 'border-cyan-500/30',   bg: 'from-cyan-500/15 to-transparent',   glow: 'bg-cyan-500/10',   icon: 'text-cyan-400'   },
 ];
 
-const courses = [
+/*const courses = [
     { label: 'Data Science, Generative AI & Machine Learning', emoji: '🤖', color: 'from-orange-500/20 to-orange-500/5 border-orange-500/40',   tag: 'Most Popular',  slug: '/programs/data_science_gen_ai_and_ml'           },
-    { label: 'Full Stack Python Development with AI',          image: 'python.jpeg', color: 'from-emerald-500/20 to-emerald-500/5 border-emerald-500/40', tag: 'Trending',       slug: '/programs/full_stack_python_development_with_ai' },
+    { label: 'Full Stack Python Development with AI',          image: 'python.', color: 'from-emerald-500/20 to-emerald-500/5 border-emerald-500/40', tag: 'Trending',       slug: '/programs/full_stack_python_development_with_ai' },
     { label: 'Java Full Stack & Cloud Development',            emoji: '☕', color: 'from-blue-500/20 to-blue-500/5 border-blue-500/40',           tag: 'High Demand',    slug: '/programs/java_full_stack_cloud_development'    },
     { label: 'Embedded Systems, IoT & Edge AI',                emoji: '🔌', color: 'from-purple-500/20 to-purple-500/5 border-purple-500/40',     tag: 'Industry Pick',  slug: '/programs/embedded_systems_iot_edge_ai'         },
     { label: 'Data Analytics',                                 emoji: '📊', color: 'from-cyan-500/20 to-cyan-500/5 border-cyan-500/40',           tag: 'Fast Track',     slug: '/programs/data-analytics'                       },
     { label: 'Power BI',                                       emoji: '📈', color: 'from-yellow-500/20 to-yellow-500/5 border-yellow-500/40',     tag: 'Job-Ready',      slug: '/programs/power-bi'                             },    
     { label: 'AI & Machine Learning',                          emoji: '🧠', color: 'from-indigo-500/20 to-indigo-500/5 border-indigo-500/40',     tag: 'Future-Ready',   slug: '/programs/ai_machine_learning'                  },
+];*/
+
+const courses = [
+  {
+    label: "Data Science, Generative AI & Machine Learning",
+    image: "/Data science with ai ml.png",
+    color: "from-orange-500/20 to-orange-500/5 border-orange-500/40",
+    tag: "Most Popular",
+    slug: "/programs/data_science_gen_ai_and_ml",
+  },
+
+  {
+    label: "Full Stack Python Development with AI",
+    image: "/python.jpeg",
+    color: "from-emerald-500/20 to-emerald-500/5 border-emerald-500/40",
+    tag: "Trending",
+    slug: "/programs/full_stack_python_development_with_ai",
+  },
+
+  {
+    label: "Java Full Stack & Cloud Development",
+    image: "/java.png",
+    color: "from-blue-500/20 to-blue-500/5 border-blue-500/40",
+    tag: "High Demand",
+    slug: "/programs/java_full_stack_cloud_development",
+  },
+
+  {
+    label: "Embedded Systems, IoT & Edge AI",
+    image: "/embedded.png",
+    color: "from-purple-500/20 to-purple-500/5 border-purple-500/40",
+    tag: "Industry Pick",
+    slug: "/programs/embedded_systems_iot_edge_ai",
+  },
+
+  {
+    label: "Data Analytics",
+    image: "/Data analytics.png",
+    color: "from-cyan-500/20 to-cyan-500/5 border-cyan-500/40",
+    tag: "Fast Track",
+    slug: "/programs/data-analytics",
+  },
+
+  {
+    label: "Power BI",
+    image: "/power bi.png",
+    color: "from-yellow-500/20 to-yellow-500/5 border-yellow-500/40",
+    tag: "Job Ready",
+    slug: "/programs/power-bi",
+  },
+
+  {
+    label: "AI & Machine Learning",
+    image: "/ai & machine learning.png",
+    color: "from-indigo-500/20 to-indigo-500/5 border-indigo-500/40",
+    tag: "Future Ready",
+    slug: "/programs/ai_machine_learning",
+  },
 ];
 
 // ── Spotlight carousel state hook ────────────────────────────────────────────
@@ -189,7 +247,7 @@ export default function Home() {
                     </button>
 
                     {/* Viewport */}
-                    <div className="relative overflow-hidden w-full h-52"
+                    <div className="relative overflow-hidden w-full h-85 md:h-96 rounded-2xl"
                         style={{ maskImage: 'linear-gradient(to right, transparent 0%, black 18%, black 82%, transparent 100%)' }}
                     >
                         {/* Virtual window of 7 items — circular, active always at slot 3 */}
@@ -197,7 +255,7 @@ export default function Home() {
                             className="absolute top-0 flex items-center gap-6 py-10"
                             style={{
                                 left: '50%',
-                                transform: `translateX(calc(-${3 * (200 + 24)}px - 100px))`,
+                                transform: `translateX(calc(-${3 * (250 + 24)}px - 100px))`,
                                 transition: 'transform 0.55s cubic-bezier(0.4,0,0.2,1)',
                             }}
                         >
@@ -208,9 +266,9 @@ export default function Home() {
                                 return (
                                     <NavLink key={rel} to={c.slug}
                                         onClick={(e) => { if (!isCenter) { e.preventDefault(); courseSC.go(idx); } }}
-                                        className={`flex-shrink-0 relative bg-gradient-to-br ${c.color} border rounded-2xl p-5 text-left cursor-pointer overflow-hidden`}
+                                        className={`flex-shrink-0 relative bg-gradient-to-br ${c.color} border rounded-2xl p-5 text-left cursor-pointer overflow-hidden min-h-[340px]`}
                                         style={{
-                                            width: '200px',
+                                            width: '250px',
                                             transform: isCenter
                                                 ? 'scale(1.22)'
                                                 : `scale(${Math.max(0.75, 0.86 - (Math.abs(rel) - 1) * 0.04)})`,
@@ -221,7 +279,7 @@ export default function Home() {
                                         }}
                                     >
                                         <span className="absolute top-3 right-3 text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-white/70 whitespace-nowrap">{c.tag}</span>
-                                        <img src="/public/Python.jpeg"    alt="Python Full Stack"    className="w-full h-24 object-cover rounded-lg mb-3" />
+                                        <img src={`/public/${c.image}`}    alt={c.label}    className="w-full h-44 object-contain rounded-lg mb-3" />
                                         <p className="text-foreground font-bold text-sm leading-snug">{c.label}</p>
                                         <p className="text-muted-foreground text-xs mt-2 flex items-center gap-1">
                                             <IoCheckmarkCircle className="text-emerald-400 flex-shrink-0" size={12} /> Placement-Ready
