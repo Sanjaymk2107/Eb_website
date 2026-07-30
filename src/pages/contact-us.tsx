@@ -254,7 +254,7 @@ const ContactUs = () => {
                                     </div>
                                     <div className="flex justify-between items-center pb-3 border-b border-border">
                                         <span className="text-muted-foreground">Saturday</span>
-                                        <span className="font-semibold">10:00 AM - 4:00 PM</span>
+                                        <span className="font-semibold">10:00 AM - 5:00 PM</span>
                                     </div>
                                     <div className="flex justify-between items-center">
                                         <span className="text-muted-foreground">Sunday</span>

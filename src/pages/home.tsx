@@ -310,17 +310,17 @@ export default function Home() {
                 </motion.div>
 
                 {/* Floating trust pill */}
-                <motion.div
+               {/* <motion.div
                     initial={{ opacity: 0 }} animate={heroInView ? { opacity: 1 } : {}} transition={{ delay: 0.9 }}
                     className="mt-12 flex flex-wrap justify-center gap-6 text-sm text-muted-foreground"
                 >
-                    {['15,000+ Students Placed', '200+ Hiring Partners', '94% Placement Rate', '25+ Years Experience'].map((t, i) => (
+                    {['10,000+ Students Trained', '50+ Hiring Partners', '70% Placement Rate', '20+ Years Experience'].map((t, i) => (
                         <span key={i} className="flex items-center gap-1.5">
                             <span className="w-1.5 h-1.5 rounded-full bg-primary-foreground" />
                             {t}
                         </span>
                     ))}
-                </motion.div>
+                </motion.div> */}
             </section>
 
             {/* ════════════════════════════════════════════════
@@ -527,8 +527,8 @@ export default function Home() {
                         className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-14"
                     >
                         {[
-                            { icon: Users,      label: 'Students Placed', value: '500+',  color: 'text-amber-400',   bg: 'bg-amber-500/10',   border: 'border-amber-500/20' },
-                            { icon: Building2,  label: 'Hiring Partners', value: '200+',  color: 'text-blue-400',    bg: 'bg-blue-500/10',    border: 'border-blue-500/20'  },
+                            { icon: Users,      label: 'Students Placed', value: '100+',  color: 'text-amber-400',   bg: 'bg-amber-500/10',   border: 'border-amber-500/20' },
+                            { icon: Building2,  label: 'Hiring Partners', value: '50+',  color: 'text-blue-400',    bg: 'bg-blue-500/10',    border: 'border-blue-500/20'  },
                             { icon: TrendingUp, label: 'Avg Package',     value: '6 LPA', color: 'text-emerald-400', bg: 'bg-emerald-500/10', border: 'border-emerald-500/20'},
                             { icon: Trophy,     label: 'Top Package',     value: '18 LPA',color: 'text-orange-400',  bg: 'bg-orange-500/10',  border: 'border-orange-500/20'},
                         ].map(({ icon: Icon, label, value, color, bg, border }, i) => (
@@ -792,7 +792,7 @@ export default function Home() {
                         </h2>
 
                         <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
-                            Join 15,000+ students who have transformed their careers through
+                            Join 10,000+ students who have transformed their careers through
                             EchoBrains' industry-driven training programs. Your future starts today.
                         </p>
 

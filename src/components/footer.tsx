@@ -9,12 +9,13 @@ const Footer = () => {
                 <div>
                     <h3 className="text-white font-bold text-lg mb-4">EchoBrains</h3>
                     <p className="text-gray-400 text-sm mb-4">
-                        Empowering careers through industry-ready training programs in technology.
+                        
                     </p>
                     <div className="text-gray-400 text-sm space-y-2">
                         <p>{contactInfo.address.line1}</p>
                         <p>{contactInfo.address.line2}</p>
                         <p>{contactInfo.address.city}</p>
+                        <p>{contactInfo.address.Landmark}</p>
                     </div>
                 </div>
 
@@ -23,10 +24,10 @@ const Footer = () => {
                     <ul className="space-y-2 text-gray-400 text-sm">
                         <li><Link to="/" className="hover:text-white transition">Home</Link></li>
                         <li><Link to="/about-us" className="hover:text-white transition">About Us</Link></li>
-                        <li><Link to="/placements" className="hover:text-white transition">Placements</Link></li>
+                        <li><Link to="/placement" className="hover:text-white transition">Placements</Link></li>
                         <li><Link to="/testimonials" className="hover:text-white transition">Testimonials</Link></li>
                         <li><Link to="/faqs" className="hover:text-white transition">FAQs</Link></li>
-                        <li><Link to="/careers" className="hover:text-white transition">Careers</Link></li>
+                        {/* <li><Link to="/careers" className="hover:text-white transition">Careers</Link></li> */}
                     </ul>
                 </div>
 
@@ -53,7 +54,7 @@ const Footer = () => {
                                 {contactInfo.phone}
                             </a>
                         </li>
-                        <li><Link to="/contact-us" className="hover:text-white transition">Contact Form</Link></li>
+                        <li><Link to="/contact" className="hover:text-white transition">Contact Form</Link></li>
                     </ul>
                 </div>
 

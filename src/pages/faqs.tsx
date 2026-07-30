@@ -5,8 +5,8 @@ import { faqs } from "@/lib/data";
 export default function Faqs() {
     return (
         <div className="flex flex-col w-full justify-center">
-            <img src="faq.png" alt="faqs" className="w-screen h-50 mt-5" />
-            <h1 className="text-4xl font-bold text-black mb-3 text-center">Frequently Asked Questions</h1>
+            <img src="/Company graph logos/faq1 .png" alt="faqs" className="w-full h-[300px] mt-5 object-contain" />
+            <h1 className="text-4xl font-bold text-orange mb-3 text-center">Frequently Asked Questions</h1>
             <Accordion
                 type="single"
                 collapsible

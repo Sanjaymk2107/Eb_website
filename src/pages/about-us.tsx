@@ -172,13 +172,7 @@ const AboutUs = () => {
                                 Start Your Journey
                             </motion.button>
                         </NavLink>
-                        <motion.button
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            className="px-8 py-4 bg-card border border-border text-foreground font-bold rounded-xl hover:bg-accent transition-all text-lg"
-                        >
-                            Explore Courses
-                        </motion.button>
+                         
                     </div>
                 </div>
             </motion.div>

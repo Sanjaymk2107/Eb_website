@@ -1,10 +1,12 @@
+
 export const contactInfo = {
     phone: "9900007503",
     email: "info@echobrains.in",
     address: {
         line1: "No. 75, 4th Floor, 9th Cross, 16th Main",
         line2: "Tavarekere Main Road, BTM 1st Stage",
-        city: "Bengaluru, Karnataka – 560027"
+        city: "Bengaluru, Karnataka – 560027",
+        Landmark: "Above D-Mart Delivery Point"
     }
 };
 
@@ -126,8 +128,8 @@ export const programs = [
 export const teamMembers = [
     {
         name: "Mr. Hemanth Sivala",
-        image: "./Hemanth.jpg",
-        bio: "Founder and Chairman",
+        image: "./Hemanth.jpeg",
+        bio: "Founder and Director",
         description: "Mr. Hemanth Sivala is a seasoned technology entrepreneur and business leader with 15+ years of experience in technology innovation, IT operations, and strategic leadership. As the Founder and Chairman of Echo Brains, he is dedicated to nurturing future-ready professionals through industry-driven education and innovation. His expertise in business strategy, technology transformation, and people-centric leadership continues to drive organizational growth and excellence.",
         socialLinks: {
             linkedin: "https://www.linkedin.com/in/hemanth-sivala-2b84ba214/",
@@ -158,7 +160,7 @@ export const teamMembers = [
     {
         name: "Mr. Akash PM",
         image: "./Akash.jpeg",
-        bio: "Sr. Manager - Campus Hiring & Industry Relations",
+        bio: "Head - Campus Hiring & Industry Relations",
         description: "Akash PM is a seasoned professional with 8+ years of experience in campus hiring, business development, brand building, and academia-industry partnerships. He specializes in connecting emerging engineering talent with leading organizations through internships, training programs, and career opportunities. Passionate about bridging the gap between academia and industry, Akash drives strategic collaborations, corporate relations, and placement initiatives that empower students to build successful careers while helping organizations access skilled talent.",
       
         socialLinks: {
@@ -168,8 +170,8 @@ export const teamMembers = [
     },
     {
         name: "Ms. Preetha",
-        image: "./Preetha.jfif",
-        bio: "Senior Lead - L & D",
+        image: "./Preetha.jpeg",
+        bio: "Head - Learning & Development",
         description: "Ms. Preetha is a technical training expert with 10+ years of experience in corporate learning and workforce development. She specializes in Java, Full Stack Development, Python, Data Science, .NET, and databases, delivering industry-focused training that bridges the gap between academic learning and real-world technology. She is passionate about mentoring future-ready professionals through practical, project-driven learning.",
       
         socialLinks: {
@@ -179,7 +181,7 @@ export const teamMembers = [
     },
     {
         name: "Ms. Shaifali",
-        image: "./Shaifali.jfif",
+        image: "./shaifali.jpeg",
         bio: "Sr. Manager - Graphic Design & Marketing",
         description: "Shaifali Sahu is a creative design professional specializing in graphic design, branding, and digital marketing. She creates impactful visual content, social media creatives, and brand assets that effectively communicate ideas and engage audiences. With a foundation in fashion design, illustration, and CLO3D, she brings a strong sense of creativity, detail, color, and composition to every project. Passionate about blending aesthetics with functionality, Shaifali focuses on delivering meaningful and visually compelling design solutions.",
       
@@ -432,49 +434,49 @@ export const testimonials = [
 ];
 
 export const stats = [
-    { number: "25+", label: "Years Experience", color: "text-primary-foreground" },
-    { number: "15000+", label: "Students Placed", color: "text-secondary-foreground" },
-    { number: "94%", label: "Placement Rate", color: "text-primary-foreground" },
-    { number: "200+", label: "Hiring Partners", color: "text-primary-foreground" }
+    { number: "15+", label: "Years Experience", color: "text-primary-foreground" },
+    { number: "10000+", label: "Students Trained", color: "text-secondary-foreground" },
+    { number: "70%", label: "Placement Rate", color: "text-primary-foreground" },
+    { number: "50+", label: "Hiring Partners", color: "text-secondary-foreground" }
 ];
 
 export const timelineItems = [
     {
-        year: "2008",
-        title: "Foundation",
-        description: "EchoBrains was founded with a vision to bridge the gap between academic learning and industry requirements in the technology sector.",
-        icon: "🚀"
-    },
-    {
-        year: "2012",
-        title: "First Milestone",
-        description: "Achieved our first 1000 successful placements and established partnerships with leading IT companies across India.",
-        icon: "🎯"
-    },
-    {
         year: "2016",
-        title: "Expansion",
-        description: "Expanded our course offerings to include Data Science, AI/ML, and advanced embedded systems training programs.",
-        icon: "📈"
+        title: "DEXTRIS InforService Pvt Ltd",
+        description: "IT Services and Development company established to provide software solutions and services to clients across various industries.",
+        icon: "⚡"
     },
     {
-        year: "2019",
-        title: "Innovation Hub",
-        description: "Launched our state-of-the-art training facilities with hands-on labs and industry-standard equipment for practical learning.",
-        icon: "🔬"
-    },
-    {
-        year: "2022",
-        title: "Digital Transformation",
-        description: "Introduced hybrid learning models and AI-powered personalized learning paths to enhance student experience.",
-        icon: "💡"
+        year: "2023",
+        title: "DEXTRIS InfoTech",
+        description: "AI Related.",
+        icon: "🧠"
     },
     {
         year: "2024",
-        title: "Global Recognition",
-        description: "Achieved recognition as a leading technical training institute with over 15,000 successful placements and 94% placement rate.",
-        icon: "🏆"
+        title: "EchoBrains Technologies",
+        description: "Edu-Tech Platform established to provide industry-oriented training and placement support for students in the field of software testing and related technologies.",
+        icon: "📚"
+    },
+    {
+        year: "2025",
+        title: "DEXTRIS, USA",
+        description: "USA IT Services.",
+        icon: "🌎"
+    },
+    {
+        year: "2026",
+        title: "DEXTRIS Engineering R&D",
+        description: "Research and Development Engineering Labs.",
+        icon: "⚙️"
     }
+    // {
+    //     year: "2024",
+    //     title: "Global Recognition",
+    //     description: "Achieved recognition as a leading technical training institute with over 15,000 successful placements and 94% placement rate.",
+    //     icon: "🏆"
+    // }
 ];
 
 export const values = [
@@ -550,18 +552,12 @@ export const faqs = [
             "Full Stack JAVA Development",
             "Embedded and Automotive Systems",
             "Python for Data Science & AI",
-            "Software Testing",
-            "Service Now"
+            "Data Analytics",
+            "Power BI",
+            "AI & Machine Learning" 
         ]
     },
-    {
-        question: "What is Embedded Systems? Where is it Used?",
-        answer: "Embedded systems are specialized computer systems integrated into hardware to perform specific tasks. They are used in devices like mobile phones, medical equipment, automobiles, and more."
-    },
-    {
-        question: "What is the Scope of Embedded Systems?",
-        answer: "Embedded systems are widely used across industries. Growth is driven by AI, IoT, EVs, ADAS, wearables, and increased R&D investments."
-    },
+    
     {
         question: "Where are the major opportunities and drivers for growth of embedded system market in next 5 years?",
         answer_list: [
@@ -572,54 +568,7 @@ export const faqs = [
             "Multicore processors in military and industry"
         ]
     },
-    {
-        question: "10 Examples of Embedded Systems in Daily Life",
-        answer_list: [
-            "Digital alarm clocks",
-            "Parking meters",
-            "Robotic vacuum cleaners",
-            "Smart watches",
-            "Washing machines",
-            "Home security systems",
-            "Vending machines",
-            "Fire alarms",
-            "Motion sensors",
-            "GPS devices",
-            "Heart monitors",
-            "WiFi routers",
-            "Automobile systems"
-        ]
-    },
-    {
-        question: "Is AUTOSAR a software?",
-        answer: "AUTOSAR is an open standardized automotive software architecture for ECU systems."
-    },
-    {
-        question: "What are the AUTOSAR tools?",
-        answer_list: [
-            "ISOLAR-A",
-            "ISOLAR-B",
-            "ASCET",
-            "ISOLAR-EVE",
-            "RTA"
-        ]
-    },
-    {
-        question: "Why do we use AUTOSAR?",
-        answer_list: [
-            "Improves safety and performance",
-            "Standardization reduces cost",
-            "Supports innovation"
-        ]
-    },
-    {
-        question: "What is AUTOSAR ECU?",
-        answer: "A standardized software architecture layer between application software and hardware in automotive ECUs."
-    },
-    {
-        question: "What is the basic software in AUTOSAR?",
-        answer: "Basic Software (BSW) provides essential services for AUTOSAR software components."
-    },
+    
     {
         question: "What skills does a full stack developer need to know?",
         answer_list: [
@@ -631,23 +580,7 @@ export const faqs = [
             "Soft skills"
         ]
     },
-    {
-        question: "What is the requirement to learn Python?",
-        answer: "Python is easy to learn and requires fewer lines of code compared to languages like C, C++, and Java."
-    },
-    {
-        question: "Things to Learn in Python?",
-        answer_list: [
-            "Basics (syntax, variables, operators)",
-            "Data structures",
-            "OOP concepts",
-            "Functions and recursion",
-            "File handling",
-            "Libraries (Pandas, NumPy)",
-            "Debugging and testing",
-            "Networking and multiprocessing"
-        ]
-    },
+   
     {
         question: "How can I improve my Python skills?",
         answer_list: [
@@ -690,7 +623,7 @@ export const faqs = [
     },
     {
         question: "What are the expertise trainers at EchoBrains have?",
-        answer: "Trainers have 10–20 years of experience with standardized teaching quality."
+        answer: "Trainers have 5–10 years of experience with standardized teaching quality."
     },
     {
         question: "What kind of mentorship is provided?",

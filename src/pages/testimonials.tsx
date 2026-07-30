@@ -183,7 +183,11 @@ function Testimonials() {
                 {/* Page info */}
                 {totalPages > 1 && (
                     <p className="text-center text-xs text-muted-foreground mt-4">
-                        Showing {(page - 1) * CARDS_PER_PAGE + 1}–{Math.min(page * CARDS_PER_PAGE, testimonials.length)} of {testimonials.length} reviews
+                        {/* Showing {(page - 1) * CARDS_PER_PAGE + 1}–{Math.min(page * CARDS_PER_PAGE, testimonials.length)} of {testimonials.length} reviews */}
+                        
+                        <a href="https://www.google.com/search?q=echobrains+technologies&rlz=1C1CHBF_enIN1188IN1188&oq=echo&gs_lcrp=EgZjaHJvbWUqBggCEEUYOzIGCAAQRRg8MgYIARBFGDkyBggCEEUYOzIHCAMQABiABDIGCAQQRRg9MgYIBRBFGD0yBggGEEUYPTIGCAcQRRhB0gEIMzUzNmowajeoAgiwAgHxBQRtYjJNCkbS&sourceid=chrome&source=chrome.ob&ie=UTF-8#lrd=0x3bae15b65e53a077:0xb6de64ac94cf0447,1,,,," className="underline hover:text-primary-foreground transition-colors">
+                           <span className="text-xl font-bold text-orange-400">Click</span> Here for More Reviews
+                        </a>
                     </p>
                 )}
             </motion.div>

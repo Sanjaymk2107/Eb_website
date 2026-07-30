@@ -95,8 +95,8 @@ export default function Navbar() {
 
                         {/* Logo */}
                         <NavLink to="/" className="flex items-center gap-3 flex-shrink-0">
-                            <img src="./square logo.png" alt="EchoBrains icon" className="w-9 h-9 object-contain" />
-                            <img src="./nav logo.png" alt="EchoBrains" className="h-7 object-contain hidden sm:block" />
+                            <img src="/square logo.png" alt="EchoBrains icon" className="w-9 h-9 object-contain" />
+                            <img src="/nav logo.png" alt="EchoBrains" className="h-7 object-contain hidden sm:block" />
                         </NavLink>
 
                         {/* Desktop nav links */}
@@ -197,8 +197,8 @@ export default function Navbar() {
                             >
                                 Enroll Now
                             </Link>
-                            <button className="px-5 py-2 text-sm font-semibold text-white border border-white/20 rounded-lg hover:bg-white/5 transition-colors">
-                                CSR Test
+                            <button className="px-5 py-2 text-sm font-semibold text-black bg-secondary-foreground rounded-lg hover:opacity-90 transition-opacity">
+                                Take Test
                             </button>
                         </div>
 
