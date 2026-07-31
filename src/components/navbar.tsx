@@ -9,7 +9,7 @@ import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
-    DropdownMenuLabel,
+    // DropdownMenuLabel,
     DropdownMenuPortal,
     DropdownMenuSub,
     DropdownMenuSubContent,
@@ -197,9 +197,19 @@ export default function Navbar() {
                             >
                                 Enroll Now
                             </Link>
-                            <button className="px-5 py-2 text-sm font-semibold text-black bg-secondary-foreground rounded-lg hover:opacity-90 transition-opacity">
+                            {/* <Link
+                                to="/eligibility-test"
+                                className="px-5 py-2 text-sm font-semibold text-black bg-secondary-foreground rounded-lg hover:opacity-90 transition-opacity"
+                            >
                                 Take Test
-                            </button>
+                            </Link> */}
+
+                            <a
+  href="https://campusdrive.echobrains.in/"
+  className="px-5 py-2 text-sm font-semibold text-black bg-secondary-foreground rounded-lg hover:opacity-90 transition-opacity"
+>
+  Take Test
+</a>
                         </div>
 
                         {/* Mobile hamburger */}
@@ -243,9 +253,22 @@ export default function Navbar() {
                                 >
                                     Enroll Now
                                 </Link>
-                                <button className="w-full px-5 py-2.5 text-sm font-semibold text-white border border-white/20 rounded-lg hover:bg-white/5">
-                                    CSR Test
-                                </button>
+                                {/* <Link
+                                    to="/eligibility-test"
+                                    onClick={() => setMobileOpen(false)}
+                                    className="w-full px-5 py-2.5 text-sm font-semibold text-black bg-secondary-foreground rounded-lg hover:opacity-90 transition-opacity"
+                                >
+                                    Take Test
+                                </Link> */}
+
+                                <a
+  href="https://campusdrive.echobrains.in/"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="px-5 py-2 text-sm font-semibold text-black bg-secondary-foreground rounded-lg hover:opacity-90 transition-opacity"
+>
+  Take Test
+</a>
                             </div>
                         </div>
                     )}
